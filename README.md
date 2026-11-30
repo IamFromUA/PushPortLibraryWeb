@@ -1,5 +1,7 @@
 # PushPort Web SDK
 
+**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+
 Native Web Push registration, locale/subscription synchronization and a service worker for notifications. TypeScript, framework independent, no runtime dependencies. ESM, CommonJS and a plain browser bundle are built from the same sources. SSR-safe import.
 
 **Version 0.1.1 is available as a public GitHub release archive.** npm registry publication is pending. The production backend supports VAPID provisioning and native Web Push delivery. Version 0.0.1 was tested in Chrome on Windows on 2026-09-13: registration, locale sync, unsubscribe/resubscribe, direct delivery and a scheduled localized campaign passed. Notification-click analytics and other browsers require separate verification.
@@ -86,3 +88,7 @@ The tests use synthetic subscriptions and fake IndexedDB/transport. They do not 
 Apache-2.0 · Oleh Yurkov · support@pushport.dev
 
 See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.1.1.
+
+### Profile parameters (0.2.0)
+
+Each profile can carry up to five optional public strings, keyed by `1` through `5`. Read a slot with `profile.parameters["1"]`. A missing slot has no value. Parameters follow the selected profile, including the cached offline result.
