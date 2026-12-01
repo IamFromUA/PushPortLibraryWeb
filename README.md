@@ -1,20 +1,20 @@
 # PushPort Web SDK
 
-**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+**Version 0.2.0** adds [named profile parameters](#profile-parameters-020).
 
 Native Web Push registration, locale/subscription synchronization and a service worker for notifications. TypeScript, framework independent, no runtime dependencies. ESM, CommonJS and a plain browser bundle are built from the same sources. SSR-safe import.
 
-**Version 0.1.1 is available as a public GitHub release archive.** npm registry publication is pending. The production backend supports VAPID provisioning and native Web Push delivery. Version 0.0.1 was tested in Chrome on Windows on 2026-09-13: registration, locale sync, unsubscribe/resubscribe, direct delivery and a scheduled localized campaign passed. Notification-click analytics and other browsers require separate verification.
+**Version 0.2.0 is available as a public GitHub release archive.** npm registry publication is pending. The production backend supports VAPID provisioning and native Web Push delivery. Version 0.0.1 was tested in Chrome on Windows on 2026-09-13: registration, locale sync, unsubscribe/resubscribe, direct delivery and a scheduled localized campaign passed. Notification-click analytics and other browsers require separate verification.
 
 ## Install and initialize
 
-From the GitHub 0.1.1 release archive:
+From the GitHub 0.2.0 release archive:
 
 ```sh
-npm install https://github.com/IamFromUA/PushPortLibraryWeb/releases/download/0.1.1/pushport-web-sdk-0.1.1.tgz
+npm install https://github.com/IamFromUA/PushPortLibraryWeb/releases/download/0.2.0/pushport-web-sdk-0.2.0.tgz
 ```
 
-After npm publication: `npm install @pushport/web-sdk@0.1.1`. Both methods install the same regular dependency and TypeScript declarations. Source builds use `npm ci && npm pack`.
+After npm publication: `npm install @pushport/web-sdk@0.2.0`. Both methods install the same regular dependency and TypeScript declarations. Source builds use `npm ci && npm pack`.
 
 Copy `node_modules/@pushport/web-sdk/dist/pushport-sw.js` to your site's **public/pushport-sw.js** so it is served as JavaScript from your own origin.
 
@@ -87,7 +87,7 @@ The tests use synthetic subscriptions and fake IndexedDB/transport. They do not 
 
 Apache-2.0 · Oleh Yurkov · support@pushport.dev
 
-See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.1.1.
+See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.2.0.
 
 ### Profile parameters (0.2.0)
 
