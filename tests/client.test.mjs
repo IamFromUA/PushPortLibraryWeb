@@ -70,7 +70,7 @@ test('initialize does not prompt, permission registers, opt-out removes subscrip
 test('startup profile shares the config request with initialize and survives offline startup', async () => {
   const original = globalThis.fetch;
   let calls = 0;
-  const profile = { id: 'shop', name: 'Магазин', value: 'catalog', parameters: {'1':'blue','5':'Привет'} };
+  const profile = { id: 'shop', name: 'Магазин', value: 'catalog', parameters: Object.assign(Object.create(null), {'1':'blue','Theme-ID_2':'Привет',['__proto__']:'valid'}) };
   globalThis.fetch = async (url, options) => {
     if (options.method !== 'GET') return original(url, options);
     calls++;

@@ -19,7 +19,7 @@ export interface AppProfile {
   id: string;
   name: string;
   value: string;
-  parameters: Partial<Record<"1" | "2" | "3" | "4" | "5", string>>;
+  parameters: Partial<Record<string, string>>;
 }
 
 export interface PushPortStatus {

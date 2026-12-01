@@ -25,14 +25,13 @@ function applyConsent(state: StoredState, required?: boolean, given?: boolean): 
 function appProfile(input?: unknown): AppProfile {
   const profile = input as Partial<AppProfile> | undefined;
   if (profile && typeof profile.id === "string" && profile.id && typeof profile.name === "string" && typeof profile.value === "string") {
-    const parameters: AppProfile["parameters"] = {};
-    for (const key of ["1", "2", "3", "4", "5"] as const) {
-      const value = profile.parameters?.[key];
-      if (typeof value === "string") parameters[key] = value;
+    const parameters: AppProfile["parameters"] = Object.create(null);
+    for (const [name, value] of Object.entries(profile.parameters ?? {})) {
+      if (typeof value === "string") parameters[name] = value;
     }
     return { id: profile.id, name: profile.name, value: profile.value, parameters };
   }
-  return { id: "default", name: "Основной", value: "", parameters: {} };
+  return { id: "default", name: "Основной", value: "", parameters: Object.create(null) };
 }
 
 type Config = Record<string, unknown>;
